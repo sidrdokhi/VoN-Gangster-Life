@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Staff | VoN Gangster Life</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/apply.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-skull-crossbones logo-icon"></i>
+                <div class="logo-text">
+                    <h1>VoN Gangster Life</h1>
+                    <p>MTA:SA RolePlay Server</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="apply.html" class="nav-link active"><i class="fas fa-file-signature"></i> Apply</a></li>
+                    <li><a href="status.html" class="nav-link"><i class="fas fa-search"></i> Check Status</a></li>
+                    <li><a href="admin-login.html" class="nav-link admin-btn"><i class="fas fa-lock"></i> Admin</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Application Form Section -->
+    <section class="application-section">
+        <div class="container">
+            <div class="application-header">
+                <h2 class="section-title">Staff Application Form</h2>
+                <p class="section-subtitle">Fill out all fields below to apply for our staff team</p>
+                <div class="application-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Please provide accurate information. False information will result in immediate rejection.</p>
+                </div>
+            </div>
+
+            <form id="staffApplicationForm" class="application-form">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-user"></i> Personal Information
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="fullName">
+                            Full Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="fullName" name="fullName" required 
+                               placeholder="Enter your full real name">
+                        <div class="form-error" id="fullNameError"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gameName">
+                                In-Game Name <span class="required">*</span>
+                            </label>
+                            <input type="text" id="gameName" name="gameName" required 
+                                   placeholder="Your MTA:SA character name">
+                            <div class="form-error" id="gameNameError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="age">
+                                Age <span class="required">*</span>
+                            </label>
+                            <input type="number" id="age" name="age" min="16" max="70" required 
+                                   placeholder="Your age">
+                            <div class="form-error" id="ageError"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="discord">
+                            Discord Username <span class="required">*</span>
+                        </label>
+                        <input type="text" id="discord" name="discord" required 
+                               placeholder="username#1234">
+                        <div class="form-error" id="discordError"></div>
+                    </div>
+                </div>
+
+                <!-- Experience Section -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-history"></i> Experience
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="rpExperience">
+                            RolePlay Experience <span class="required">*</span>
+                        </label>
+                        <textarea id="rpExperience" name="rpExperience" rows="4" required 
+                                  placeholder="Describe your RP experience, how long you've been roleplaying, etc."></textarea>
+                        <div class="form-error" id="rpExperienceError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Previous Staff Experience</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="staffExperience" value="yes" id="staffYes">
+                                <span class="radio-custom"></span>
+                                Yes
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="staffExperience" value="no" id="staffNo" checked>
+                                <span class="radio-custom"></span>
+                                No
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="experienceDetails" style="display: none;">
+                        <label for="staffDetails">Experience Details</label>
+                        <textarea id="staffDetails" name="staffDetails" rows="3" 
+                                  placeholder="Where did you work as staff? What were your responsibilities?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Knowledge Test -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-brain"></i> RolePlay Knowledge Test
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="question1">
+                            1. What is "Metagaming" and why is it against the rules?
+                            <span class="required">*</span>
+                        </label>
+                        <textarea id="question1" name="question1" rows="3" required 
+                                  placeholder="Your answer..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question2">
+                            2. A player is breaking rules repeatedly. What steps would you take?
+                            <span class="required">*</span>
+                        </label>
+                        <textarea id="question2" name="question2" rows="3" required 
+                                  placeholder="Your answer..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question3">
+                            3. How would you handle a conflict between two players?
+                            <span class="required">*</span>
+                        </label>
+                        <textarea id="question3" name="question3" rows="3" required 
+                                  placeholder="Your answer..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Admin Commands -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-terminal"></i> Admin Commands Knowledge
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="command1">
+                            1. How do you bring a player to you?
+                            <span class="required">*</span>
+                        </label>
+                        <input type="text" id="command1" name="command1" required 
+                               placeholder="Enter the command">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="command2">
+                            2. How do you go to another player?
+                            <span class="required">*</span>
+                        </label>
+                        <input type="text" id="command2" name="command2" required 
+                               placeholder="Enter the command">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="command3">
+                            3. What command would you use to temporarily ban a player?
+                            <span class="required">*</span>
+                        </label>
+                        <input type="text" id="command3" name="command3" required 
+                               placeholder="Enter the command">
+                    </div>
+                </div>
+
+                <!-- Motivation -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-star"></i> Motivation
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="motivation">
+                            Why do you want to join our staff team? <span class="required">*</span>
+                        </label>
+                        <textarea id="motivation" name="motivation" rows="5" required 
+                                  placeholder="Explain why you want to become a staff member, what you can bring to the team, etc."></textarea>
+                        <div class="form-error" id="motivationError"></div>
+                    </div>
+                </div>
+
+                <!-- Agreement -->
+                <div class="form-section">
+                    <div class="agreement-box">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreement" name="agreement" required>
+                            <span class="checkbox-custom"></span>
+                            I certify that all information provided is accurate and truthful. I understand that providing false information will result in permanent ban from staff applications.
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="form-submit-section">
+                    <button type="submit" class="btn-primary btn-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                    <button type="button" class="btn-secondary" id="saveDraftBtn">
+                        <i class="fas fa-save"></i> Save as Draft
+                    </button>
+                    <p class="form-note">
+                        <i class="fas fa-info-circle"></i>
+                        You will receive an application ID after submission. Keep it safe to check your status.
+                    </p>
+                </div>
+            </form>
+
+            <!-- Application Preview (Modal will be shown via JS) -->
+            <div id="previewModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Application Preview</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body" id="previewContent">
+                        <!-- Preview content will be inserted here -->
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary" id="editApplicationBtn">Edit</button>
+                        <button class="btn-primary" id="confirmSubmitBtn">Confirm & Submit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Modal -->
+            <div id="successModal" class="modal">
+                <div class="modal-content success-modal">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-check-circle"></i> Application Submitted!</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="success-icon">
+                            <i class="fas fa-envelope-open-text"></i>
+                        </div>
+                        <h4>Application ID: <span id="applicationIdDisplay"></span></h4>
+                        <p>Your application has been submitted successfully!</p>
+                        <div class="application-notes">
+                            <p><i class="fas fa-clock"></i> Status: <strong>Pending Review</strong></p>
+                            <p><i class="fas fa-exclamation-triangle"></i> Please save your Application ID to check status later.</p>
+                            <div class="application-id-box">
+                                <code id="applicationIdCode"></code>
+                                <button class="copy-btn" id="copyIdBtn">
+                                    <i class="fas fa-copy"></i> Copy ID
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <a href="status.html" class="btn-primary">
+                            <i class="fas fa-search"></i> Check Status Now
+                        </a>
+                        <a href="index.html" class="btn-secondary">
+                            <i class="fas fa-home"></i> Return Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <h3>VoN Gangster Life</h3>
+                    <p>Serious RolePlay Server</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="apply.html">Staff Application</a></li>
+                        <li><a href="status.html">Check Status</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-server"></i> Server IP: 178.128.45.210:22003</p>
+                        <p><i class="fab fa-discord"></i> Discord: discord.gg/vongangster</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 VoN Gangster Life. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/form-validation.js"></script>
+    <script src="js/applications.js"></script>
+</body>
+</html>
+// أضف هذا الكود قبل </body> في apply.html
+<script>
+// Debug function to test submission
+function debugApplicationSubmission() {
+    console.log('=== DEBUG: Application Submission Test ===');
+    
+    // Check if storage is working
+    const testData = { test: 'data', timestamp: new Date().toISOString() };
+    localStorage.setItem('debugTest', JSON.stringify(testData));
+    const retrieved = localStorage.getItem('debugTest');
+    console.log('LocalStorage test:', retrieved ? 'WORKING' : 'NOT WORKING');
+    
+    // Check applications in storage
+    const apps = JSON.parse(localStorage.getItem('staffApplications') || '[]');
+    console.log('Current applications in storage:', apps.length);
+    apps.forEach((app, i) => {
+        console.log(`App ${i + 1}:`, app.id, app.fullName, app.status);
+    });
+    
+    // Check form submission
+    const form = document.getElementById('staffApplicationForm');
+    if (form) {
+        console.log('Form found:', form.id);
+        form.addEventListener('submit', function(e) {
+            console.log('Form submitted!');
+            console.log('Form data:', new FormData(form));
+        });
+    }
+}
+// Run debug when page loads
+window.addEventListener('load', debugApplicationSubmission);
+</script>
+<script src="js/storage-fix.js"></script>
+<script src="js/form-submit-fix.js"></script>

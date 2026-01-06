@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | VoN Gangster Life</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-login-page">
+    <!-- Admin Login Header -->
+    <header class="admin-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt logo-icon"></i>
+                <div class="logo-text">
+                    <h1>VoN Gangster Life</h1>
+                    <p>Administration Panel</p>
+                </div>
+            </div>
+            <div class="admin-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Restricted Access</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <main class="admin-login-section">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h2>Administrator Login</h2>
+                    <p>Enter your credentials to access the staff application management system</p>
+                </div>
+
+                <form id="adminLoginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="adminUsername">
+                            <i class="fas fa-user-shield"></i> Username
+                        </label>
+                        <input type="text" id="adminUsername" name="username" 
+                               placeholder="Enter admin username" required>
+                        <div class="form-error" id="usernameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword">
+                            <i class="fas fa-key"></i> Password
+                        </label>
+                        <div class="password-input">
+                            <input type="password" id="adminPassword" name="password" 
+                                   placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="form-error" id="passwordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminCode">
+                            <i class="fas fa-fingerprint"></i> Security Code
+                        </label>
+                        <input type="text" id="adminCode" name="securityCode" 
+                               placeholder="Enter 2FA code (if enabled)">
+                        <div class="form-help">
+                            <i class="fas fa-info-circle"></i> Leave empty if 2FA is not enabled for your account
+                        </div>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkbox-custom"></span>
+                            Remember this device
+                        </label>
+                        <a href="#" class="forgot-link" id="forgotPassword">
+                            <i class="fas fa-question-circle"></i> Forgot Password?
+                        </a>
+                    </div>
+
+                    <div class="login-actions">
+                        <button type="submit" class="btn-admin-login">
+                            <i class="fas fa-sign-in-alt"></i> Login to Admin Panel
+                        </button>
+                        <a href="index.html" class="btn-back">
+                            <i class="fas fa-arrow-left"></i> Back to Website
+                        </a>
+                    </div>
+
+                    <div class="security-notice">
+                        <h4><i class="fas fa-shield-alt"></i> Security Notice</h4>
+                        <ul>
+                            <li>This area is restricted to authorized personnel only</li>
+                            <li>All login attempts are logged and monitored</li>
+                            <li>Do not share your credentials with anyone</li>
+                            <li>Log out after each session</li>
+                        </ul>
+                    </div>
+                </form>
+
+                <!-- Admin Login Failed Modal -->
+                <div id="loginFailedModal" class="modal">
+                    <div class="modal-content error-modal">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Login Failed</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="error-icon">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <h4>Access Denied</h4>
+                            <p id="loginErrorText">Invalid username or password. Please try again.</p>
+                            <div class="error-details">
+                                <p><i class="fas fa-clock"></i> Attempt logged: <span id="attemptTime"></span></p>
+                                <p><i class="fas fa-desktop"></i> IP Address: <span id="ipAddress">192.168.1.1</span></p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-secondary" id="tryAgainBtn">Try Again</button>
+                            <button class="btn-primary" id="resetPasswordBtn">Reset Password</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forgot Password Modal -->
+                <div id="forgotPasswordModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-key"></i> Password Recovery</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="recovery-instructions">
+                                <p>To reset your password, please contact the server owner or senior administrator.</p>
+                                <div class="contact-methods">
+                                    <div class="contact-method">
+                                        <i class="fab fa-discord"></i>
+                                        <div>
+                                            <h4>Discord</h4>
+                                            <p>Contact: @ServerOwner</p>
+                                        </div>
+                                    </div>
+                                    <div class="contact-method">
+                                        <i class="fas fa-envelope"></i>
+                                        <div>
+                                            <h4>Email</h4>
+                                            <p>admin@vongangsterlife.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="recovery-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <p>Password recovery requires manual verification for security reasons.</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-secondary" id="closeRecoveryBtn">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-sidebar">
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-user-tie"></i> Admin Roles</h3>
+                    <ul class="roles-list">
+                        <li><i class="fas fa-check-circle"></i> Manage Staff Applications</li>
+                        <li><i class="fas fa-check-circle"></i> Review Applicant Information</li>
+                        <li><i class="fas fa-check-circle"></i> Accept/Reject Applications</li>
+                        <li><i class="fas fa-check-circle"></i> View Application History</li>
+                        <li><i class="fas fa-check-circle"></i> Export Application Data</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-chart-line"></i> Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="pendingStats">0</div>
+                            <div class="stat-label">Pending Apps</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="acceptedStats">0</div>
+                            <div class="stat-label">Accepted</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="rejectedStats">0</div>
+                            <div class="stat-label">Rejected</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div class="activity-list" id="recentActivity">
+                        <div class="activity-item">
+                            <i class="fas fa-user-clock activity-icon"></i>
+                            <div class="activity-content">
+                                <p>No recent activity</p>
+                                <small>Loading...</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="admin-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h4>Secure Connection</h4>
+                        <p>All data is encrypted and protected</p>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <p><i class="fas fa-server"></i> Server Version: 2.1.4</p>
+                    <p><i class="fas fa-clock"></i> Last Updated: Today</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 VoN Gangster Life Admin Panel. Restricted Access.</p>
+                <p class="warning-text">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Unauthorized access is strictly prohibited and may result in legal action.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

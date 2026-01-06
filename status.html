@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Application Status | VoN Gangster Life</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/status.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-skull-crossbones logo-icon"></i>
+                <div class="logo-text">
+                    <h1>VoN Gangster Life</h1>
+                    <p>MTA:SA RolePlay Server</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="apply.html" class="nav-link"><i class="fas fa-file-signature"></i> Apply</a></li>
+                    <li><a href="status.html" class="nav-link active"><i class="fas fa-search"></i> Check Status</a></li>
+                    <li><a href="admin-login.html" class="nav-link admin-btn"><i class="fas fa-lock"></i> Admin</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Status Check Section -->
+    <section class="status-section">
+        <div class="container">
+            <div class="status-header">
+                <h2 class="section-title">Check Application Status</h2>
+                <p class="section-subtitle">Enter your Application ID to check the status of your staff application</p>
+            </div>
+
+            <div class="status-check-form">
+                <div class="form-group">
+                    <label for="applicationId">
+                        <i class="fas fa-id-card"></i> Application ID
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="applicationId" 
+                               placeholder="Enter your application ID (e.g., APP-XXXXXX)">
+                        <button class="btn-icon" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <p class="form-help">
+                        <i class="fas fa-question-circle"></i>
+                        You received this ID when you submitted your application
+                    </p>
+                </div>
+
+                <div class="status-actions">
+                    <button class="btn-primary" id="checkStatusBtn">
+                        <i class="fas fa-search"></i> Check Status
+                    </button>
+                    <button class="btn-secondary" id="recoverIdBtn">
+                        <i class="fas fa-key"></i> Recover ID
+                    </button>
+                </div>
+            </div>
+
+            <!-- Status Results -->
+            <div id="statusResult" class="status-result" style="display: none;">
+                <!-- Status will be displayed here -->
+            </div>
+
+            <!-- Status Templates -->
+            <template id="pendingTemplate">
+                <div class="status-card status-pending">
+                    <div class="status-header">
+                        <div class="status-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Application Pending</h3>
+                            <p class="status-subtitle">Application ID: <span class="id-display"></span></p>
+                        </div>
+                    </div>
+                    <div class="status-body">
+                        <div class="status-info">
+                            <p><i class="fas fa-user"></i> Applicant: <strong class="applicant-name"></strong></p>
+                            <p><i class="fas fa-calendar"></i> Submitted: <strong class="submit-date"></strong></p>
+                            <p><i class="fas fa-hourglass-half"></i> Estimated Review Time: <strong>3-5 business days</strong></p>
+                        </div>
+                        <div class="status-message">
+                            <h4><i class="fas fa-info-circle"></i> Current Status</h4>
+                            <p>Your application is currently under review by our administration team. We will notify you once a decision has been made.</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template id="acceptedTemplate">
+                <div class="status-card status-accepted">
+                    <div class="status-header">
+                        <div class="status-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Application Accepted!</h3>
+                            <p class="status-subtitle">Congratulations! Your application has been approved</p>
+                        </div>
+                    </div>
+                    <div class="status-body">
+                        <div class="status-info">
+                            <p><i class="fas fa-user"></i> Applicant: <strong class="applicant-name"></strong></p>
+                            <p><i class="fas fa-calendar"></i> Accepted: <strong class="decision-date"></strong></p>
+                            <p><i class="fas fa-user-tie"></i> Position: <strong class="staff-position"></strong></p>
+                        </div>
+                        <div class="status-message">
+                            <h4><i class="fas fa-trophy"></i> Next Steps</h4>
+                            <p>You have been accepted to the VoN Gangster Life staff team!</p>
+                            <ol class="next-steps">
+                                <li>Join our Discord server using the link below</li>
+                                <li>Go to the #waiting-room channel</li>
+                                <li>Wait for a senior admin to contact you</li>
+                                <li>Complete your staff training</li>
+                            </ol>
+                        </div>
+                        <div class="discord-invite">
+                            <a href="https://discord.gg/vongangster" target="_blank" class="discord-link">
+                                <i class="fab fa-discord"></i> Join Our Discord Server
+                            </a>
+                            <p class="invite-note">Use this link to access the waiting room</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template id="rejectedTemplate">
+                <div class="status-card status-rejected">
+                    <div class="status-header">
+                        <div class="status-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Application Rejected</h3>
+                            <p class="status-subtitle">Application ID: <span class="id-display"></span></p>
+                        </div>
+                    </div>
+                    <div class="status-body">
+                        <div class="status-info">
+                            <p><i class="fas fa-user"></i> Applicant: <strong class="applicant-name"></strong></p>
+                            <p><i class="fas fa-calendar"></i> Decision Date: <strong class="decision-date"></strong></p>
+                            <p><i class="fas fa-user-shield"></i> Reviewed By: <strong class="reviewer-name"></strong></p>
+                        </div>
+                        <div class="rejection-reason">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Reason for Rejection</h4>
+                            <div class="reason-content">
+                                <p class="reason-text"></p>
+                            </div>
+                        </div>
+                        <div class="rejection-actions">
+                            <p><strong>Note:</strong> You may reapply after 30 days if you believe you have improved in the areas mentioned above.</p>
+                            <div class="action-buttons">
+                                <a href="apply.html" class="btn-secondary">
+                                    <i class="fas fa-redo"></i> Reapply Later
+                                </a>
+                                <button class="btn-text" id="appealBtn">
+                                    <i class="fas fa-gavel"></i> Appeal Decision
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Recover ID Modal -->
+            <div id="recoverModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-key"></i> Recover Application ID</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="recoverEmail">Your Email Address</label>
+                            <input type="email" id="recoverEmail" placeholder="Enter the email you used for application">
+                        </div>
+                        <div class="form-group">
+                            <label for="recoverGameName">In-Game Name</label>
+                            <input type="text" id="recoverGameName" placeholder="Your MTA character name">
+                        </div>
+                        <div class="recovery-note">
+                            <p><i class="fas fa-info-circle"></i> We'll send your Application ID to the provided email if it matches our records.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary" id="cancelRecoverBtn">Cancel</button>
+                        <button class="btn-primary" id="sendRecoveryBtn">Send Recovery Email</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appeal Modal -->
+            <div id="appealModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-gavel"></i> Appeal Decision</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="appealReason">Why should we reconsider your application?</label>
+                            <textarea id="appealReason" rows="5" placeholder="Explain why you believe the decision should be reconsidered..."></textarea>
+                        </div>
+                        <div class="appeal-note">
+                            <p><i class="fas fa-exclamation-triangle"></i> Appeals are reviewed by senior administration and may take additional time to process.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary" id="cancelAppealBtn">Cancel</button>
+                        <button class="btn-primary" id="submitAppealBtn">Submit Appeal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <h3>VoN Gangster Life</h3>
+                    <p>Serious RolePlay Server</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="apply.html">Apply</a></li>
+                        <li><a href="status.html">Check Status</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Need Help?</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-question-circle"></i> Check our FAQ for common questions</p>
+                        <p><i class="fab fa-discord"></i> Contact us on Discord for support</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 VoN Gangster Life. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/applications.js"></script>
+</body>
+</html>
